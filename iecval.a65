@@ -14,6 +14,8 @@ eol	.word 0			; BASIC link pointer, 0 means end of code
 
 	jmp start
 
+curdev  =$d4
+
 #include CORE
 
 start

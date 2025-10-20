@@ -62,9 +62,9 @@ DOS_LISTEN	=$40
 	lda #%01100000
 	sta $e801	; make ROM writable
 
-        ; 16bit index registers
-        rep #%00010000
-        .xl
+;        ; 16bit index registers
+;        rep #%00010000
+;        .xl
 
 	; copy over the patch into ROM
 	ldx #rompatch_end - rompatch_start
@@ -73,9 +73,9 @@ l0	lda PATCH-1,x
 	dex
 	bne l0
 
-	; 8 bit registers
-	sep #%00010000
-	.xs
+;	; 8 bit registers
+;	sep #%00010000
+;	.xs
 
 	lda #$4c	; JMP
 	ldx #<talk_listn_unlstn

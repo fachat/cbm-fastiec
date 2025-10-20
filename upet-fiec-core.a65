@@ -21,7 +21,7 @@
 ;       bpl/bmi/bvc/bvs
 
 
-curdev  =$d4
+;curdev  =$d4
 
 ;	*=$4000
 
@@ -39,6 +39,9 @@ curdev  =$d4
 
 ; init/meta
         jmp fiec_init              ; 8   ; 15
+
+; TODO multiple receive (LOAD)
+;	jmp fiec_MIECIN
 
 VIA	=$e850
 
@@ -116,7 +119,7 @@ fiec_init: ; TODO
 	jsr fastoff		; sets ACR to SR mode 011 (input)
 	lda #$00
 	sta BURST_FLG
-	lda #0
+	;lda #0
 	sta BUFFLG
 	sta STATUS
 	sta EOIFL
@@ -126,11 +129,6 @@ fiec_init: ; TODO
      	STA VIA+VIA_T2L		; set timer for SR
 	LDA #>T2VAL
      	STA VIA+VIA_T2H
-
-lda #1
-sta VIA+VIA_DDRA
-lda #0
-sta VIA+VIA_PANH
 
 	rts
 
