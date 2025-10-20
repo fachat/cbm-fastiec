@@ -11,8 +11,10 @@ UNLISTEN        =$f1b9
 IECOUT          =$f19e 
 IECIN           =$f1c0 
                        
-                       
-curdev  =$d4           
+#ifldef curdev                       
+#else
+curdev  =$d4   
+#endif        
                        
 fiec_init 
 	lda #0
